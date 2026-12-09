@@ -125,7 +125,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::covr, any::xml2
+          extra-packages: any::covr@>=4.1.0, any::xml2
           needs: coverage
 
       - name: Test coverage
