@@ -483,3 +483,13 @@ test_that("a miRNA object survives a save and read round trip", {
   expect_false(is.null(x@provenance$content_probes))
   expect_round_trip(x)
 })
+
+test_that("read_nacho() refuses a saved object that fails validation", {
+  x <- GSE74821
+  attr(x, "counts") <- 1:3
+  path <- withr::local_tempfile(fileext = ".rds")
+  saveRDS(x, path)
+  error <- expect_error(read_nacho(path), class = "nacho_error_bad_object")
+  expect_match(conditionMessage(error), basename(path), fixed = TRUE)
+  expect_s3_class(error$parent, "S7_error_validation_failed")
+})
