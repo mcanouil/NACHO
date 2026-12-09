@@ -493,3 +493,16 @@ test_that("read_nacho() refuses a saved object that fails validation", {
   expect_match(conditionMessage(error), basename(path), fixed = TRUE)
   expect_s3_class(error$parent, "S7_error_validation_failed")
 })
+
+test_that("read_nacho() refuses a schema 1 object that fails validation", {
+  x <- readRDS(test_path("fixtures", "nacho-schema-1.rds"))
+  attr(x, "rcc_type") <- "n3"
+  path <- withr::local_tempfile(fileext = ".rds")
+  saveRDS(x, path)
+  error <- expect_error(
+    suppressMessages(suppressWarnings(read_nacho(path))),
+    class = "nacho_error_bad_object"
+  )
+  expect_match(conditionMessage(error), basename(path), fixed = TRUE)
+  expect_s3_class(error$parent, "S7_error_validation_failed")
+})

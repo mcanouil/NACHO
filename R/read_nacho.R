@@ -291,8 +291,19 @@ read_nacho <- function(path) {
     )
   }
   properties <- S7::props(x)
+  abort_invalid <- function(parent) {
+    nacho_abort(
+      "{.file {path}} holds a NACHO object that NACHO 3 refuses.",
+      class = "bad_object",
+      parent = parent,
+      call = call
+    )
+  }
   if (identical(properties[["provenance"]][["schema_version"]], 1L)) {
-    return(migrate_schema_1(properties, call = call))
+    return(rlang::try_fetch(
+      migrate_schema_1(properties, call = call),
+      S7_error_validation_failed = abort_invalid
+    ))
   }
   check_schema(
     properties[["provenance"]][["schema_version"]],
@@ -311,13 +322,6 @@ read_nacho <- function(path) {
   }
   rlang::try_fetch(
     do.call(nacho, properties),
-    S7_error_validation_failed = function(e) {
-      nacho_abort(
-        "{.file {path}} holds a NACHO object that NACHO 3 refuses.",
-        class = "bad_object",
-        parent = e,
-        call = call
-      )
-    }
+    S7_error_validation_failed = abort_invalid
   )
 }
