@@ -3,7 +3,7 @@
 ## Bug fixes
 
 - In `R/read_nacho.R`,
-  - fix: `read_nacho()` gives a NACHO error naming the file when a saved object fails validation, instead of a raw S7 error.
+  - fix: `read_nacho()` gives a NACHO error naming the file when a saved object fails validation, instead of a raw S7 error. (#186)
 
 ## Dependencies
 
