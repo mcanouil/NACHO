@@ -4,6 +4,8 @@
 
 - In `DESCRIPTION` and `R/zzz.R`,
   - build: NACHO needs S7 1.0.0 or newer, and unregisters its S7 methods when it is unloaded. (#173)
+- In `DESCRIPTION`,
+  - build: NACHO needs ggforce 0.6.0 or newer, which no longer draws some PCA ellipses upside down.
 
 ## Documentation
 
