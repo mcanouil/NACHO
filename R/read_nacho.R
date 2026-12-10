@@ -244,8 +244,9 @@ upgrade_nacho <- function(x) {
 #'
 #' Reads an `.rds` file written with [saveRDS()] from any NACHO version.
 #' NACHO 2 objects go through [upgrade_nacho()].
-#' NACHO 3 objects are rebuilt with the current class, because each saved S7
-#' object carries a copy of the class it was made with.
+#' NACHO 3 objects are rebuilt with the current class and checked by its
+#' validator.
+#' Objects saved with S7 before 1.0.0 also carry a copy of an older class.
 #'
 #' Only read files you trust: [readRDS()] can run code stored in a crafted
 #' file, notably in R before 4.4.0.
@@ -290,8 +291,19 @@ read_nacho <- function(path) {
     )
   }
   properties <- S7::props(x)
+  abort_invalid <- function(parent) {
+    nacho_abort(
+      "{.file {path}} holds a NACHO object that NACHO 3 refuses.",
+      class = "bad_object",
+      parent = parent,
+      call = call
+    )
+  }
   if (identical(properties[["provenance"]][["schema_version"]], 1L)) {
-    return(migrate_schema_1(properties, call = call))
+    return(rlang::try_fetch(
+      migrate_schema_1(properties, call = call),
+      S7_error_validation_failed = abort_invalid
+    ))
   }
   check_schema(
     properties[["provenance"]][["schema_version"]],
@@ -308,5 +320,8 @@ read_nacho <- function(path) {
       class = "bad_object"
     )
   }
-  do.call(nacho, properties)
+  rlang::try_fetch(
+    do.call(nacho, properties),
+    S7_error_validation_failed = abort_invalid
+  )
 }

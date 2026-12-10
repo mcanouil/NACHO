@@ -15,8 +15,9 @@ A \code{nacho} object.
 \description{
 Reads an \code{.rds} file written with \code{\link[=saveRDS]{saveRDS()}} from any NACHO version.
 NACHO 2 objects go through \code{\link[=upgrade_nacho]{upgrade_nacho()}}.
-NACHO 3 objects are rebuilt with the current class, because each saved S7
-object carries a copy of the class it was made with.
+NACHO 3 objects are rebuilt with the current class and checked by its
+validator.
+Objects saved with S7 before 1.0.0 also carry a copy of an older class.
 }
 \details{
 Only read files you trust: \code{\link[=readRDS]{readRDS()}} can run code stored in a crafted
