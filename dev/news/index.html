@@ -51,6 +51,12 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="nacho-development-version">NACHO (development version)<a class="anchor" aria-label="anchor" href="#nacho-development-version"></a></h2>
 <div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>In <code>R/read_nacho.R</code>,
+<ul><li>fix: <code><a href="../reference/read_nacho.html">read_nacho()</a></code> gives a NACHO error naming the file when a saved object fails validation, instead of a raw S7 error. (<a href="https://github.com/mcanouil/NACHO/issues/186" class="external-link">#186</a>)</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
 <h3 id="dependencies-development-version">Dependencies<a class="anchor" aria-label="anchor" href="#dependencies-development-version"></a></h3>
 <ul><li>In <code>DESCRIPTION</code> and <code>R/zzz.R</code>,
 <ul><li>build: NACHO needs S7 1.0.0 or newer, and unregisters its S7 methods when it is unloaded. (<a href="https://github.com/mcanouil/NACHO/issues/173" class="external-link">#173</a>)</li>

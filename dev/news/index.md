@@ -2,6 +2,15 @@
 
 ## NACHO (development version)
 
+### Bug fixes
+
+- In `R/read_nacho.R`,
+  - fix:
+    [`read_nacho()`](https://m.canouil.dev/NACHO/dev/reference/read_nacho.md)
+    gives a NACHO error naming the file when a saved object fails
+    validation, instead of a raw S7 error.
+    ([\#186](https://github.com/mcanouil/NACHO/issues/186))
+
 ### Dependencies
 
 - In `DESCRIPTION` and `R/zzz.R`,
