@@ -96,13 +96,13 @@ x <- load_rcc(
   instrument = "max"
 )
 #> ℹ Reading 30 RCC files
-#> ✔ Reading 30 RCC files [80ms]
+#> ✔ Reading 30 RCC files [85ms]
 #> 
 #> ℹ Assembling 30 samples
-#> ✔ Assembling 30 samples [38ms]
+#> ✔ Assembling 30 samples [30ms]
 #> 
 #> ℹ Computing quality-control metrics and normalising
-#> ✔ Computing quality-control metrics and normalising [31ms]
+#> ✔ Computing quality-control metrics and normalising [39ms]
 #> 
 print(x)
 #> <nacho> 30 samples, 784 probes, from single-sample RCC files

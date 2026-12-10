@@ -125,13 +125,13 @@ nacho <- load_rcc(
   n_comp = 5
 )
 ## ℹ Reading 6 RCC files
-## ✔ Reading 6 RCC files [49ms]
+## ✔ Reading 6 RCC files [48ms]
 ## 
 ## ℹ Assembling 6 samples
-## ✔ Assembling 6 samples [24ms]
+## ✔ Assembling 6 samples [31ms]
 ## 
 ## ℹ Computing quality-control metrics and normalising
-## ✔ Computing quality-control metrics and normalising [28ms]
+## ✔ Computing quality-control metrics and normalising [47ms]
 ## 
 print(nacho)
 ## <nacho> 6 samples, 784 probes, from single-sample RCC files
@@ -273,7 +273,7 @@ legacy <- load_rcc(
 ## ✔ Assembling 6 samples [19ms]
 ## 
 ## ℹ Computing quality-control metrics and normalising
-## ✔ Computing quality-control metrics and normalising [47ms]
+## ✔ Computing quality-control metrics and normalising [51ms]
 ## 
 table(nacho_qc(legacy)[["status"]])
 ## 
@@ -369,10 +369,10 @@ mirna <- load_rcc(
   n_comp = 5
 )
 ## ℹ Reading 6 RCC files
-## ✔ Reading 6 RCC files [23ms]
+## ✔ Reading 6 RCC files [35ms]
 ## 
 ## ℹ Assembling 6 samples
-## ✔ Assembling 6 samples [28ms]
+## ✔ Assembling 6 samples [19ms]
 ## 
 ## ℹ Computing quality-control metrics and normalising
 ## ✔ Computing quality-control metrics and normalising [20ms]

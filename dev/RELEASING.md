@@ -83,8 +83,7 @@ reports NOTE sections that `cran-comments.md` leaves out as a warning,
 and does not stop for them. A check WARNING or ERROR still stops it.
 
 If the upload step fails because devtools changed, submit from a local
-checkout with
-[`devtools::submit_cran()`](https://devtools.r-lib.org/reference/submit_cran.html).
+checkout with `devtools::submit_cran()`.
 
 ### When CRAN asks for changes
 
