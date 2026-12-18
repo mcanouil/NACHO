@@ -1,6 +1,6 @@
 ## Submission
 
-This is NACHO 3.0.2.
+This is NACHO 3.0.3.
 NEWS.md lists every change in this release.
 
 ## R CMD check results
