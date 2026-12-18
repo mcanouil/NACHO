@@ -59,7 +59,12 @@ if (length(rcc_files) != 30) {
     call. = FALSE
   )
 }
-phenotypes <- Biobase::pData(geo)
+# GEOquery 2.82.0 and later return a SummarizedExperiment.
+phenotypes <- if (methods::is(geo, "SummarizedExperiment")) {
+  as.data.frame(SummarizedExperiment::colData(geo), optional = TRUE)
+} else {
+  Biobase::pData(geo)
+}
 samplesheet <- data.frame(
   IDFILE = rcc_files,
   geo_accession = sub("_.*$", "", rcc_files)
@@ -91,19 +96,19 @@ x <- load_rcc(
   instrument = "max"
 )
 #> ℹ Reading 30 RCC files
-#> ✔ Reading 30 RCC files [81ms]
+#> ✔ Reading 30 RCC files [56ms]
 #> 
 #> ℹ Assembling 30 samples
-#> ✔ Assembling 30 samples [27ms]
+#> ✔ Assembling 30 samples [19ms]
 #> 
 #> ℹ Computing quality-control metrics and normalising
-#> ✔ Computing quality-control metrics and normalising [34ms]
+#> ✔ Computing quality-control metrics and normalising [24ms]
 #> 
 print(x)
 #> <nacho> 30 samples, 784 probes, from single-sample RCC files
 #> Normalisation: GEO, with 20 housekeeping genes
 #> Flagged samples: 2 of 30
-#> Created with NACHO 3.0.2
+#> Created with NACHO 3.0.3
 ```
 
 ## Check the design

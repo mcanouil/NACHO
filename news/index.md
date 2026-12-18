@@ -1,5 +1,36 @@
 # Changelog
 
+## NACHO 3.0.3
+
+### Bug fixes
+
+- In `R/read_nacho.R`,
+  - fix:
+    [`read_nacho()`](https://m.canouil.dev/NACHO/reference/read_nacho.md)
+    gives a NACHO error naming the file when a saved object fails
+    validation, instead of a raw S7 error.
+    ([\#186](https://github.com/mcanouil/NACHO/issues/186))
+
+### Dependencies
+
+- In `DESCRIPTION` and `R/zzz.R`,
+  - build: NACHO needs S7 1.0.0 or newer, and unregisters its S7 methods
+    when it is unloaded.
+    ([\#173](https://github.com/mcanouil/NACHO/issues/173))
+- In `DESCRIPTION`,
+  - build: NACHO needs ggforce 0.6.0 or newer, which no longer draws
+    some PCA ellipses upside down.
+    ([\#187](https://github.com/mcanouil/NACHO/issues/187))
+
+### Documentation
+
+- In `R/load_rcc.R`, `R/visualise.R` and
+  `vignettes/articles/nacho-analysis.Rmd`,
+  - docs: The GEO examples read the sample table from the
+    `SummarizedExperiment` that GEOquery 2.82.0 returns, and still work
+    with older GEOquery.
+    ([\#184](https://github.com/mcanouil/NACHO/issues/184))
+
 ## NACHO 3.0.2
 
 CRAN release: 2026-11-19

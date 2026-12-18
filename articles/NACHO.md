@@ -122,19 +122,19 @@ nacho <- load_rcc(
   n_comp = 5
 )
 ## ℹ Reading 6 RCC files
-## ✔ Reading 6 RCC files [37ms]
+## ✔ Reading 6 RCC files [29ms]
 ## 
 ## ℹ Assembling 6 samples
-## ✔ Assembling 6 samples [46ms]
+## ✔ Assembling 6 samples [24ms]
 ## 
 ## ℹ Computing quality-control metrics and normalising
-## ✔ Computing quality-control metrics and normalising [30ms]
+## ✔ Computing quality-control metrics and normalising [41ms]
 ## 
 print(nacho)
 ## <nacho> 6 samples, 784 probes, from single-sample RCC files
 ## Normalisation: GEO, with 20 housekeeping genes
 ## Flagged samples: 0 of 6
-## Created with NACHO 3.0.2
+## Created with NACHO 3.0.3
 ```
 
 ## Read the object
@@ -264,13 +264,13 @@ legacy <- load_rcc(
   preset = "legacy"
 )
 ## ℹ Reading 6 RCC files
-## ✔ Reading 6 RCC files [21ms]
+## ✔ Reading 6 RCC files [15ms]
 ## 
 ## ℹ Assembling 6 samples
-## ✔ Assembling 6 samples [20ms]
+## ✔ Assembling 6 samples [14ms]
 ## 
 ## ℹ Computing quality-control metrics and normalising
-## ✔ Computing quality-control metrics and normalising [26ms]
+## ✔ Computing quality-control metrics and normalising [35ms]
 ## 
 table(nacho_qc(legacy)[["status"]])
 ## 
@@ -366,19 +366,19 @@ mirna <- load_rcc(
   n_comp = 5
 )
 ## ℹ Reading 6 RCC files
-## ✔ Reading 6 RCC files [24ms]
+## ✔ Reading 6 RCC files [17ms]
 ## 
 ## ℹ Assembling 6 samples
-## ✔ Assembling 6 samples [20ms]
+## ✔ Assembling 6 samples [14ms]
 ## 
 ## ℹ Computing quality-control metrics and normalising
-## ✔ Computing quality-control metrics and normalising [22ms]
+## ✔ Computing quality-control metrics and normalising [14ms]
 ## 
 print(mirna)
 ## <nacho> 6 samples, 828 probes, from single-sample RCC files
 ## Normalisation: GEO, without housekeeping genes
 ## Flagged samples: 0 of 6
-## Created with NACHO 3.0.2
+## Created with NACHO 3.0.3
 table(nacho_probes(mirna)[["CodeClass"]])
 ## 
 ##  Endogenous1 Housekeeping     Ligation     Negative     Positive      SpikeIn 
