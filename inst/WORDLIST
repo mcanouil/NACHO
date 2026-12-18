@@ -10,6 +10,7 @@ Cramér's
 Esc
 Froguel
 GEO
+GEOquery
 GSE
 Geiss
 Hemolysis
@@ -104,6 +105,7 @@ shinytest
 svg
 testthat
 tidyeval
+unregisters
 verapdf
 yaml
 ’t
