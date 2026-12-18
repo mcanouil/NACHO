@@ -214,7 +214,8 @@ test_that("the app flags samples when a threshold moves", {
   asked <- Sys.time()
   app$run_js("document.querySelector('#cite').click()")
   app$wait_for_js("document.querySelector('.modal.show') !== null")
-  expect_lt(as.numeric(difftime(Sys.time(), asked, units = "secs")), 5)
+  # Opens in about 0.4 s locally; a loaded macOS runner took 5.96 s.
+  expect_lt(as.numeric(difftime(Sys.time(), asked, units = "secs")), 15)
   expect_match(
     app$get_js("document.querySelector('.modal.show').textContent"),
     "NACHO: an R package for quality control",
