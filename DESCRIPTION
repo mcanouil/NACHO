@@ -55,7 +55,7 @@ Imports:
     shiny (>= 1.11.0),
     yaml (>= 2.3.12)
 Suggests:
-    chromote (>= 0.5.1),
+    chromote (>= 0.6.0),
     colorspace (>= 2.1-3),
     gdtools (>= 0.5.2),
     ggiraph (>= 0.9.6),

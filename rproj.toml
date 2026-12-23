@@ -32,7 +32,7 @@ NormqPCR = "*"
 RUVSeq = "*"
 S4Vectors = "*"
 SummarizedExperiment = "*"
-chromote = ">= 0.5.1"
+chromote = ">= 0.6.0"
 colorspace = ">= 2.1-3"
 covr = ">= 4.1.0"
 gdtools = { version = ">= 0.5.2", repository = "cran-official" }
