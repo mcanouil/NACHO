@@ -72,11 +72,15 @@ jobs:
       - name: Install release tools
         uses: r-lib/actions/setup-r-dependencies@v2
         with:
+          # BiocParallel before 1.48.1 does not compile with BH 1.93.
+          # Remove the BH line when every R version here gets BiocParallel 1.48.1,
+          # which needs Bioconductor 3.24 or later.
           packages: |
             deps::.
             any::cffr
             any::spelling
             any::urlchecker
+            url::https://cran.r-project.org/src/contrib/Archive/BH/BH_1.90.0-1.tar.gz
 
       - name: Install the packages that rebuild the example object
         if: ${{ inputs.rebuild_data }}
